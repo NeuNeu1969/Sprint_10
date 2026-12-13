@@ -1,7 +1,9 @@
 import pytest
 from selenium import webdriver
 
+from data import ADDRESS_FROM, ADDRESS_TO
 from pages.route_form_page import RouteFormPage
+from pages.route_type_page import RouteTypePage
 from urls import BASE_URL
 
 
@@ -22,5 +24,6 @@ def main_page(driver):
 
 @pytest.fixture
 def route_type_page(driver, main_page):
-@pytest.fixture
-def tariff_page(driver, route_type_page):
+    # Маршрут между двумя разными адресами построен
+    main_page.set_addresses(ADDRESS_FROM, ADDRESS_TO)
+    return RouteTypePage(driver)
